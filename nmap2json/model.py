@@ -63,7 +63,11 @@ class Host:
         else:
             osvendor = ''
             osfamily = ''
-        ports = {port.number: port for port in (Port.from_xml(subelement) for subelement in _subelement(element, 'ports').iter('port')) if port.reachable}
+        element_ports = element.find('ports')
+        if element_ports is None:
+            ports = {}
+        else:
+            ports = {port.number: port for port in (Port.from_xml(subelement) for subelement in element_ports.iter('port')) if port.reachable}
         return cls(
             reachable=bool(ports) or (status['state'] == 'up' and status['reason'] != 'user-set'),
             address=address.attrib['addr'],
