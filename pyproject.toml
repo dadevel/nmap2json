@@ -1,18 +1,14 @@
-[tool.poetry]
+[project]
 name = "nmap2json"
-version = "0.0.1"
+version = "0.0.2"
 description = ""
-authors = ["dadevel"]
 license = "MIT"
 readme = "README.md"
-packages = [{include = "nmap2json"}]
+requires-python = ">=3.12"
 
-[tool.poetry.scripts]
+[project.scripts]
 nmap2json = "nmap2json.main:main"
 
-[tool.poetry.dependencies]
-python = "^3.11"
-
 [build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"
